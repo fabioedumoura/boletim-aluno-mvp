@@ -1,0 +1,227 @@
+.table-container {
+  overflow-x: auto;
+  margin: 2rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.table-notas {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.9rem;
+}
+
+.table-notas thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table-notas th {
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.table-notas td {
+  padding: 0.8rem;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.col-aluno {
+  min-width: 180px;
+  text-align: left !important;
+}
+
+.col-avaliacao {
+  min-width: 120px;
+}
+
+.col-media {
+  min-width: 100px;
+  background: #f8f9fa;
+}
+
+.col-status {
+  min-width: 140px;
+  background: #f8f9fa;
+}
+
+.peso {
+  font-size: 0.75rem;
+  font-weight: normal;
+  opacity: 0.9;
+}
+
+.aluno-nome {
+  text-align: left !important;
+}
+
+.aluno-nome strong {
+  color: #333;
+  font-size: 1rem;
+}
+
+.aluno-nome small {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.cell-nota {
+  padding: 0.5rem !important;
+}
+
+.input-nota {
+  width: 80px;
+  padding: 0.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.input-nota:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-nota:hover {
+  border-color: #667eea;
+}
+
+.cell-media {
+  background: #f8f9fa;
+  font-weight: bold;
+}
+
+.media-valor {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.media-valor.aprovado {
+  background: #d4edda;
+  color: #155724;
+}
+
+.media-valor.reprovado {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.cell-status {
+  background: #f8f9fa;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.badge.aprovado {
+  background: #28a745;
+  color: white;
+}
+
+.badge.reprovado {
+  background: #dc3545;
+  color: white;
+}
+
+.badge.pendente {
+  background: #ffc107;
+  color: #333;
+}
+
+.actions {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.btn-large {
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-large:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-large:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.legenda {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+  border-left: 4px solid #667eea;
+}
+
+.legenda h4 {
+  color: #667eea;
+  margin-bottom: 1rem;
+}
+
+.legenda ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.legenda li {
+  padding: 0.5rem 0;
+  color: #555;
+}
+
+.legenda code {
+  background: #e9ecef;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: #d63384;
+}
+
+.legenda .badge {
+  margin: 0 0.3rem;
+}
+
+tbody tr:hover {
+  background: #f8f9fa;
+}
+
+@media (max-width: 768px) {
+  .table-notas {
+    font-size: 0.8rem;
+  }
+
+  .input-nota {
+    width: 60px;
+    font-size: 0.9rem;
+  }
+
+  .btn-large {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}

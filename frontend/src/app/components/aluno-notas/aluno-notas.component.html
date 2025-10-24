@@ -1,0 +1,89 @@
+<div class="container">
+  <div class="header">
+    <h2>📊 Notas do Aluno</h2>
+    <button class="btn btn-secondary" (click)="voltarParaLista()">
+      ↩️ Voltar
+    </button>
+  </div>
+
+  <div *ngIf="erro" class="alert alert-error">
+    {{ erro }}
+  </div>
+
+  <div *ngIf="sucesso" class="alert alert-success">
+    {{ sucesso }}
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    Carregando dados...
+  </div>
+
+  <div *ngIf="!carregando && aluno" class="aluno-info">
+    <h3>👤 {{ aluno.nome }}</h3>
+    <p><strong>Matrícula:</strong> {{ aluno.matricula }}</p>
+    <p><strong>Email:</strong> {{ aluno.email }}</p>
+  </div>
+
+  <div *ngIf="!carregando && avaliacoes.length === 0" class="alert alert-info">
+    ⚠️ Nenhuma avaliação cadastrada. Cadastre avaliações primeiro!
+  </div>
+
+  <table *ngIf="!carregando && avaliacoes.length > 0" class="table table-notas">
+    <thead>
+      <tr>
+        <th>Avaliação</th>
+        <th>Peso</th>
+        <th>Nota Atual</th>
+        <th>Nova Nota (0-10)</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let avaliacao of avaliacoes">
+        <td>{{ avaliacao.titulo }}</td>
+        <td>{{ avaliacao.peso }}</td>
+        <td>
+          <span *ngIf="getNotaAvaliacao(avaliacao.id!)" class="nota-atual">
+            {{ getNotaAvaliacao(avaliacao.id!)?.nota }}
+          </span>
+          <span *ngIf="!getNotaAvaliacao(avaliacao.id!)" class="sem-nota">
+            -
+          </span>
+        </td>
+        <td>
+          <input 
+            type="number" 
+            min="0" 
+            max="10" 
+            step="0.1"
+            [(ngModel)]="novasNotas[avaliacao.id!]"
+            [value]="getNotaAvaliacao(avaliacao.id!)?.nota"
+            class="form-control input-nota"
+            placeholder="0.0"
+          />
+        </td>
+        <td>
+          <button 
+            class="btn btn-sm btn-primary" 
+            (click)="salvarNota(avaliacao.id!)"
+            [disabled]="!novasNotas[avaliacao.id!]"
+          >
+            💾 Salvar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="media-row">
+        <td colspan="2"><strong>Média Final:</strong></td>
+        <td colspan="3">
+          <span class="media-final" [class.aprovado]="calcularMedia() >= 7" [class.reprovado]="calcularMedia() < 7 && calcularMedia() > 0">
+            {{ calcularMedia() }}
+          </span>
+          <span *ngIf="calcularMedia() >= 7" class="status-aprovado">✅ APROVADO</span>
+          <span *ngIf="calcularMedia() < 7 && calcularMedia() > 0" class="status-reprovado">❌ REPROVADO</span>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,96 @@
+<div class="container">
+  <div class="header">
+    <h2>📊 Lançamento de Notas - Grade Completa</h2>
+  </div>
+
+  <div *ngIf="erro" class="alert alert-error">
+    {{ erro }}
+  </div>
+
+  <div *ngIf="sucesso" class="alert alert-success">
+    {{ sucesso }}
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    Carregando dados...
+  </div>
+
+  <div *ngIf="!carregando && alunos.length === 0" class="alert alert-info">
+    ⚠️ Nenhum aluno cadastrado. Cadastre alunos primeiro!
+  </div>
+
+  <div *ngIf="!carregando && avaliacoes.length === 0" class="alert alert-info">
+    ⚠️ Nenhuma avaliação cadastrada. Cadastre avaliações primeiro!
+  </div>
+
+  <!-- Tabela de Lançamento -->
+  <div *ngIf="!carregando && alunos.length > 0 && avaliacoes.length > 0" class="table-container">
+    <table class="table-notas">
+      <thead>
+        <tr>
+          <th class="col-aluno">Aluno</th>
+          <th *ngFor="let avaliacao of avaliacoes" class="col-avaliacao">
+            {{ avaliacao.titulo }}
+            <br>
+            <span class="peso">Peso: {{ avaliacao.peso }}</span>
+          </th>
+          <th class="col-media">Média</th>
+          <th class="col-status">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let aluno of alunos">
+          <td class="aluno-nome">
+            <strong>{{ aluno.nome }}</strong>
+            <br>
+            <small>Mat: {{ aluno.matricula }}</small>
+          </td>
+          <td *ngFor="let avaliacao of avaliacoes" class="cell-nota">
+            <input 
+              type="number" 
+              min="0" 
+              max="10" 
+              step="0.1"
+              [value]="getNota(aluno.id!, avaliacao.id!)"
+              (change)="validarNota($event, aluno.id!, avaliacao.id!)"
+              class="input-nota"
+              placeholder="0.0"
+            />
+          </td>
+          <td class="cell-media">
+            <span class="media-valor" [class.aprovado]="calcularMedia(aluno.id!) >= 7" [class.reprovado]="calcularMedia(aluno.id!) < 7 && calcularMedia(aluno.id!) > 0">
+              {{ calcularMedia(aluno.id!) > 0 ? calcularMedia(aluno.id!) : '-' }}
+            </span>
+          </td>
+          <td class="cell-status">
+            <span *ngIf="calcularMedia(aluno.id!) >= 7" class="badge aprovado">✅ APROVADO</span>
+            <span *ngIf="calcularMedia(aluno.id!) < 7 && calcularMedia(aluno.id!) > 0" class="badge reprovado">❌ REPROVADO</span>
+            <span *ngIf="calcularMedia(aluno.id!) === 0" class="badge pendente">⏳ PENDENTE</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <button 
+        class="btn btn-primary btn-large" 
+        (click)="salvarTodasNotas()"
+        [disabled]="salvando"
+      >
+        {{ salvando ? '⏳ Salvando...' : '💾 Salvar Todas as Notas' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Legenda -->
+  <div *ngIf="!carregando && alunos.length > 0 && avaliacoes.length > 0" class="legenda">
+    <h4>📝 Instruções:</h4>
+    <ul>
+      <li>Digite as notas de <strong>0 a 10</strong> nas células correspondentes</li>
+      <li>A <strong>média ponderada</strong> é calculada automaticamente: <code>(∑ nota × peso) ÷ (∑ pesos)</code></li>
+      <li>Clique em <strong>"💾 Salvar Todas as Notas"</strong> para gravar em lote no banco</li>
+      <li><span class="badge aprovado">✅ APROVADO</span> = Média ≥ 7.0</li>
+      <li><span class="badge reprovado">❌ REPROVADO</span> = Média &lt; 7.0</li>
+    </ul>
+  </div>
+</div>

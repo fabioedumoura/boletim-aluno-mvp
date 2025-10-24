@@ -1,0 +1,81 @@
+.aluno-info {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.aluno-info h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.aluno-info p {
+  margin: 0.3rem 0;
+}
+
+.table-notas {
+  margin-top: 1rem;
+}
+
+.table-notas thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.input-nota {
+  max-width: 100px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.nota-atual {
+  display: inline-block;
+  background: #28a745;
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.sem-nota {
+  color: #999;
+  font-style: italic;
+}
+
+.media-row {
+  background: #f8f9fa;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.media-final {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+.media-final.aprovado {
+  background: #28a745;
+  color: white;
+}
+
+.media-final.reprovado {
+  background: #dc3545;
+  color: white;
+}
+
+.status-aprovado {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.status-reprovado {
+  color: #dc3545;
+  font-weight: bold;
+  font-size: 1.2rem;
+}

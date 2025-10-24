@@ -1,0 +1,79 @@
+<div class="container">
+  <div class="header">
+    <h2>{{ isEdicao ? '✏️ Editar Aluno' : '➕ Novo Aluno' }}</h2>
+  </div>
+
+  <div *ngIf="erro" class="alert alert-error">
+    {{ erro }}
+  </div>
+
+  <div *ngIf="sucesso" class="alert alert-success">
+    {{ sucesso }}
+  </div>
+
+  <form [formGroup]="alunoForm" (ngSubmit)="salvar()">
+    <div class="form-group">
+      <label for="nome">Nome Completo *</label>
+      <input 
+        type="text" 
+        id="nome" 
+        formControlName="nome" 
+        class="form-control"
+        placeholder="Digite o nome completo"
+      />
+      <div *ngIf="alunoForm.get('nome')?.invalid && alunoForm.get('nome')?.touched" class="error-msg">
+        Nome é obrigatório (mínimo 3 caracteres)
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="matricula">Matrícula *</label>
+      <input 
+        type="text" 
+        id="matricula" 
+        formControlName="matricula" 
+        class="form-control"
+        placeholder="Ex: 2024001"
+      />
+      <div *ngIf="alunoForm.get('matricula')?.invalid && alunoForm.get('matricula')?.touched" class="error-msg">
+        Matrícula é obrigatória
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dataNascimento">Data de Nascimento *</label>
+      <input 
+        type="date" 
+        id="dataNascimento" 
+        formControlName="dataNascimento" 
+        class="form-control"
+      />
+      <div *ngIf="alunoForm.get('dataNascimento')?.invalid && alunoForm.get('dataNascimento')?.touched" class="error-msg">
+        Data de nascimento é obrigatória
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email" 
+        class="form-control"
+        placeholder="email@exemplo.com"
+      />
+      <div *ngIf="alunoForm.get('email')?.invalid && alunoForm.get('email')?.touched" class="error-msg">
+        Email válido é obrigatório
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="voltarParaLista()">
+        ↩️ Cancelar
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="alunoForm.invalid">
+        💾 {{ isEdicao ? 'Atualizar' : 'Cadastrar' }}
+      </button>
+    </div>
+  </form>
+</div>
